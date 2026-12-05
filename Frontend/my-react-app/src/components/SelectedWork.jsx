@@ -1,9 +1,24 @@
 import { useMemo, useState } from 'react';
-import { PROJECTS } from '../data/portfolioData';
-import { ArrowRightIcon, ArrowUpRightIcon, CloseIcon } from './Icons';
+import { FEATURED_INTRO, PROJECTS, SOCIAL_LINKS } from '../data/portfolioData';
+import { ArrowUpRightIcon, CloseIcon, GitHubIcon } from './Icons';
 import { ScrollReveal, TextReveal } from './Reveal';
 
-const CATEGORIES = ['All', 'Creative Dev', 'Web Apps', 'Design Systems'];
+const CATEGORIES = ['All', 'AI & Agents', 'Backend & Data', 'Apps & Product'];
+
+function SchematicPreview({ nodes }) {
+  return (
+    <div className="schematic-box">
+      <div className="schematic-nodes">
+        {nodes.map((node, index) => (
+          <div key={node} style={{ display: 'contents' }}>
+            <span className={`node-pill ${index === 1 ? 'is-hot' : ''}`}>{node}</span>
+            {index < nodes.length - 1 && <span className="node-line" aria-hidden="true" />}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function SelectedWork() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -14,37 +29,36 @@ export default function SelectedWork() {
     return PROJECTS.filter((project) => project.category === activeCategory);
   }, [activeCategory]);
 
-  const featured = filtered.find((p) => p.featured) || filtered[0];
-  const rest = filtered.filter((p) => p.id !== featured?.id);
-
   return (
-    <section id="work" className="section-block">
+    <section id="work" className="section-modern">
       <div className="container-shell">
-        <div className="section-header-row">
-          <div>
+        <div className="modern-section-header">
+          <div style={{ maxWidth: '640px' }}>
             <ScrollReveal variant="fade-up" delay={0}>
-              <div className="section-eyebrow">
-                <span className="section-eyebrow-tag">01 // ARCHIVE</span>
-                <span>SELECTED WORK</span>
-              </div>
+              <span className="modern-eyebrow">FEATURED PROJECTS</span>
             </ScrollReveal>
-            <h2 className="section-title">
-              <TextReveal text="Featured" mode="words" delay={60} />{' '}
-              <span className="section-title-serif">
-                <TextReveal text="projects" mode="words" delay={140} />
+            <h2 className="modern-section-title" style={{ marginBottom: '0.75rem' }}>
+              <TextReveal text="Things I've been" mode="words" delay={60} stagger={45} />{' '}
+              <span className="modern-title-serif warm-sand">
+                <TextReveal text="building." mode="words" delay={180} />
               </span>
             </h2>
+            <ScrollReveal variant="fade-up" delay={140}>
+              <p className="explorer-desc" style={{ marginBottom: 0 }}>
+                {FEATURED_INTRO}
+              </p>
+            </ScrollReveal>
           </div>
 
           <ScrollReveal variant="fade-up" delay={140}>
-            <div className="filter-pills" role="tablist" aria-label="Filter projects by category">
+            <div className="modern-filter-row" role="tablist" aria-label="Filter projects">
               {CATEGORIES.map((category) => (
                 <button
                   key={category}
                   type="button"
                   role="tab"
                   aria-selected={activeCategory === category}
-                  className={`filter-pill ${activeCategory === category ? 'is-active' : ''}`}
+                  className={`modern-filter-pill ${activeCategory === category ? 'is-active' : ''}`}
                   onClick={() => setActiveCategory(category)}
                 >
                   {category}
@@ -54,114 +68,80 @@ export default function SelectedWork() {
           </ScrollReveal>
         </div>
 
-        {featured && (
-          <ScrollReveal key={`featured-${activeCategory}-${featured.id}`} variant="scale-in" delay={120}>
-            <article className="featured-project-card">
-              <div className="project-visual-mock">
-                <div className="mock-topbar">
-                  <span className="mock-index">{featured.index}</span>
-                  <span className="mock-badge">ISSUE {featured.year}</span>
+        <div className="work-bento-grid">
+          {filtered.map((project, index) => (
+            <ScrollReveal
+              key={`${activeCategory}-${project.id}`}
+              variant="fade-up"
+              delay={index * 75}
+              className={`work-bento-slot span-${project.span}`}
+            >
+              <article className="bento-tile work-bento-card">
+                <div className="work-card-head">
+                  <span className="work-card-cat">
+                    {project.index} · {project.category}
+                  </span>
+                  <span className="work-card-year">{project.subtitle}</span>
                 </div>
 
                 <div>
-                  <div className="mock-canvas-bars">
-                    {featured.metrics.map((metric) => (
-                      <div key={metric.label} className="mock-stat-tile">
-                        <strong>{metric.value}</strong>
-                        <span>{metric.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mock-code-bar">
-                    <span>palette = [&apos;mocha&apos;, &apos;coffee&apos;, &apos;tangerine&apos;]</span>
-                    <em>LIVE</em>
-                  </div>
-                </div>
-              </div>
-
-              <div className="project-content">
-                <div>
-                  <div className="project-meta-line">
-                    <span>{featured.category.toUpperCase()}</span>
-                    <span>•</span>
-                    <span className="project-impact-tag">{featured.impact}</span>
-                  </div>
-                  <h3 className="project-title">
-                    <TextReveal text={featured.title} mode="words" delay={140} stagger={45} />
-                  </h3>
-                  <p className="project-desc">{featured.summary}</p>
+                  <h3 className="work-card-title">{project.title}</h3>
+                  <p className="work-card-tagline">{project.summary}</p>
                 </div>
 
-                <div>
-                  <div className="tech-pill-list" style={{ marginBottom: '1.35rem' }}>
-                    {featured.stack.map((tech) => (
-                      <span key={tech} className="tech-pill">
+                <SchematicPreview nodes={project.diagramNodes} />
+
+                <div className="work-card-bottom">
+                  <div className="explorer-tags">
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="modern-chip">
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
+                  <div className="work-card-actions">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="work-action-link"
+                      aria-label={`View ${project.title} on GitHub`}
+                      title="View repository on GitHub"
+                    >
+                      <GitHubIcon size={15} />
+                      <span>Repo</span>
+                    </a>
                     <button
                       type="button"
-                      className="btn-tangerine"
-                      onClick={() => setSelectedProject(featured)}
+                      className="work-open-circle"
+                      onClick={() => setSelectedProject(project)}
+                      aria-label={`Inspect ${project.title} details`}
+                      title="Inspect details"
                     >
-                      Case Study
-                      <ArrowRightIcon size={14} />
+                      <ArrowUpRightIcon size={15} />
                     </button>
-                    <a href={featured.liveUrl} className="btn-outline-mocha">
-                      Inquire
-                      <ArrowUpRightIcon size={14} />
-                    </a>
                   </div>
                 </div>
-              </div>
-            </article>
-          </ScrollReveal>
-        )}
+              </article>
+            </ScrollReveal>
+          ))}
+        </div>
 
-        {rest.length > 0 && (
-          <div className="projects-grid">
-            {rest.map((project, index) => (
-              <ScrollReveal
-                key={`${activeCategory}-${project.id}`}
-                variant="fade-up"
-                delay={index * 110}
-              >
-                <button
-                  type="button"
-                  className="project-card"
-                  style={{ height: '100%', width: '100%' }}
-                  onClick={() => setSelectedProject(project)}
-                >
-                  <div>
-                    <div className="project-card-top">
-                      <span className="project-card-index">{project.index}</span>
-                      <span className="tech-pill">{project.category}</span>
-                    </div>
-                    <h3 className="project-card-title">{project.title}</h3>
-                    <p className="project-card-tagline">{project.tagline}</p>
-                  </div>
-
-                  <div>
-                    <div className="tech-pill-list" style={{ marginBottom: '1rem' }}>
-                      {project.stack.slice(0, 3).map((tech) => (
-                        <span key={tech} className="tech-pill">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="project-card-footer">
-                      <span>{project.impact}</span>
-                      <ArrowUpRightIcon size={15} />
-                    </div>
-                  </div>
-                </button>
-              </ScrollReveal>
-            ))}
+        <ScrollReveal variant="fade-up" delay={120}>
+          <div style={{ marginTop: '1.75rem', display: 'flex', justifyContent: 'center' }}>
+            <a
+              href={SOCIAL_LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-glass-pill"
+            >
+              <GitHubIcon size={16} />
+              <span>Explore more repositories on GitHub</span>
+              <ArrowUpRightIcon size={14} />
+            </a>
           </div>
-        )}
+        </ScrollReveal>
       </div>
 
       {selectedProject && (
@@ -174,8 +154,8 @@ export default function SelectedWork() {
         >
           <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-              <span className="section-eyebrow-tag" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem' }}>
-                {selectedProject.index} · {selectedProject.category.toUpperCase()}
+              <span className="about-pill-badge">
+                {selectedProject.index} · {selectedProject.subtitle}
               </span>
               <button
                 type="button"
@@ -188,42 +168,39 @@ export default function SelectedWork() {
               </button>
             </div>
 
-            <h3 className="project-title" style={{ marginTop: '1rem' }}>
+            <h3 className="work-card-title" style={{ fontSize: '1.85rem', marginTop: '1rem' }}>
               {selectedProject.title}
             </h3>
-            <p className="project-desc" style={{ marginBottom: '1.35rem' }}>
+            <p className="explorer-desc" style={{ marginBottom: '1.25rem' }}>
               {selectedProject.summary}
             </p>
 
-            <div className="mock-canvas-bars" style={{ marginBottom: '1.5rem' }}>
-              {selectedProject.metrics.map((metric) => (
-                <div key={metric.label} className="mock-stat-tile">
-                  <strong style={{ color: 'var(--tangerine-orange)' }}>{metric.value}</strong>
-                  <span>{metric.label}</span>
-                </div>
-              ))}
+            <div style={{ marginBottom: '1.35rem' }}>
+              <SchematicPreview nodes={selectedProject.diagramNodes} />
             </div>
 
-            <div className="tech-pill-list" style={{ marginBottom: '1.5rem' }}>
+            <div className="explorer-tags" style={{ marginBottom: '1.5rem' }}>
               {selectedProject.stack.map((tech) => (
-                <span key={tech} className="tech-pill">
+                <span key={tech} className="modern-chip">
                   {tech}
                 </span>
               ))}
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
+            <div className="bento-hero-actions">
               <a
-                href="#contact"
-                className="btn-tangerine"
-                onClick={() => setSelectedProject(null)}
+                href={selectedProject.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-tangerine-pill"
               >
-                Discuss This Build
-                <ArrowRightIcon size={14} />
+                <GitHubIcon size={15} />
+                View on GitHub
+                <ArrowUpRightIcon size={14} />
               </a>
               <button
                 type="button"
-                className="btn-outline-mocha"
+                className="btn-glass-pill"
                 onClick={() => setSelectedProject(null)}
               >
                 Close

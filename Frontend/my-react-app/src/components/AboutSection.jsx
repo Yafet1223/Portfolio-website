@@ -1,56 +1,82 @@
+import { useState } from 'react';
 import { ABOUT_DATA } from '../data/portfolioData';
+import { ArrowRightIcon } from './Icons';
 import { ScrollReveal, TextReveal } from './Reveal';
 
 export default function AboutSection() {
-  return (
-    <section id="about" className="section-block about-mocha-band">
-      <div className="container-shell about-grid">
-        <div>
-          <ScrollReveal variant="fade-up" delay={0}>
-            <div className="section-eyebrow">
-              <span className="section-eyebrow-tag">{ABOUT_DATA.eyebrow}</span>
-              <span>BACKGROUND</span>
-            </div>
-          </ScrollReveal>
+  const [activePillar, setActivePillar] = useState(ABOUT_DATA.pillars[0].id);
+  const current = ABOUT_DATA.pillars.find((p) => p.id === activePillar) || ABOUT_DATA.pillars[0];
 
-          <h2 className="section-title" style={{ marginBottom: '1.35rem' }}>
+  return (
+    <section id="about" className="section-modern">
+      <div className="container-shell about-bento-grid">
+        {/* Left: Warm Mocha Sand Story Bento Card */}
+        <ScrollReveal variant="fade-up" delay={40} className="bento-tile about-story-card">
+          <span className="about-pill-badge">{ABOUT_DATA.eyebrow}</span>
+
+          <h2 className="modern-section-title dark-ink">
             <TextReveal text={ABOUT_DATA.headingLead} mode="words" delay={60} stagger={45} />{' '}
-            <span className="section-title-serif">
-              <TextReveal text={ABOUT_DATA.headingItalic} mode="words" delay={240} stagger={55} />
+            <span className="modern-title-serif">
+              <TextReveal text={ABOUT_DATA.headingItalic} mode="words" delay={210} stagger={50} />
             </span>
           </h2>
 
-          <div className="about-copy">
-            {ABOUT_DATA.paragraphs.map((paragraph, index) => (
-              <ScrollReveal key={paragraph} variant="fade-up" delay={140 + index * 110}>
-                <p>{paragraph}</p>
-              </ScrollReveal>
+          <div className="about-story-paragraphs">
+            {ABOUT_DATA.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
-          <div className="about-stats-row">
-            {ABOUT_DATA.stats.map((stat, index) => (
-              <ScrollReveal key={stat.label} variant="scale-in" delay={240 + index * 90}>
-                <div className="about-stat-card" style={{ height: '100%' }}>
-                  <span className="about-stat-value">{stat.value}</span>
-                  <span className="about-stat-label">{stat.label}</span>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
+          <a href="#work" className="about-scroll-pill">
+            <span className="status-pulse-dot" />
+            <span>{ABOUT_DATA.scrollPrompt}</span>
+            <ArrowRightIcon size={14} />
+          </a>
+        </ScrollReveal>
 
-        <div className="timeline-stack" aria-label="Experience timeline">
-          {ABOUT_DATA.timeline.map((item, index) => (
-            <ScrollReveal key={item.period} variant="fade-right" delay={120 + index * 120}>
-              <div className="timeline-card">
-                <div className="timeline-period">{item.period}</div>
-                <h3 className="timeline-role">{item.role}</h3>
-                <div className="timeline-org">{item.org}</div>
-                <p className="timeline-detail">{item.detail}</p>
+        {/* Right: Interactive Domain Explorer + Philosophy */}
+        <div className="about-right-stack">
+          <ScrollReveal variant="fade-up" delay={140} className="bento-tile about-explorer-card">
+            <div className="explorer-header">
+              <span className="mini-card-eyebrow">HOW I WORK</span>
+              <div className="explorer-tabs" role="tablist" aria-label="Focus areas">
+                {ABOUT_DATA.pillars.map((pillar) => (
+                  <button
+                    key={pillar.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activePillar === pillar.id}
+                    className={`explorer-tab ${activePillar === pillar.id ? 'is-active' : ''}`}
+                    onClick={() => setActivePillar(pillar.id)}
+                  >
+                    {pillar.label}
+                  </button>
+                ))}
               </div>
-            </ScrollReveal>
-          ))}
+            </div>
+
+            <div className="explorer-body">
+              <h3 className="explorer-title">{current.headline}</h3>
+              <p className="explorer-desc">{current.description}</p>
+              <div className="explorer-tags">
+                {current.tags.map((tag) => (
+                  <span key={tag} className="modern-chip">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal variant="fade-up" delay={220} className="bento-tile about-principle-card">
+            <span className="mini-card-eyebrow" style={{ color: 'var(--tangerine-bright)' }}>
+              ENGINEERING PRINCIPLE
+            </span>
+            <p className="principle-quote">
+              “Start from the real-world problem, architect a clean Python backend, and pair AI
+              agents with focused tooling that stays dependable.”
+            </p>
+          </ScrollReveal>
         </div>
       </div>
     </section>

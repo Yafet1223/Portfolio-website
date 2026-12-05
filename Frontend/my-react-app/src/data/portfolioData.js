@@ -2,177 +2,273 @@ export const PALETTE_TOKENS = [
   {
     name: 'Mocha Sand',
     hex: '#C48B67',
-    role: 'Warm Canvas & Contrast Band',
-    description: 'Earthy sand highlights, editorial serif accents, and warm sunlit backdrops.',
+    role: 'Warm Surface & Contrast Cards',
+    description: 'Softens dark espresso surfaces with earthy warmth and editorial accents.',
   },
   {
     name: 'Coffee Brown',
     hex: '#593822',
-    role: 'Hero Ground & Editorial Depth',
-    description: 'Rich roasted espresso and coffee tones anchor typography and cards.',
+    role: 'Depth, Cards & Atmosphere',
+    description: 'Rich roasted brown gradients anchor the Bento grid and typography.',
   },
   {
     name: 'Tangerine Orange',
     hex: '#FE4D03',
-    role: 'Sharp CTAs & Focal Energy',
-    description: 'High-voltage tangerine buttons, index markers, and poster callouts.',
+    role: 'Small Accent & Primary Actions',
+    description: 'A concentrated orange highlight adds energy against the espresso palette.',
   },
 ];
 
+export const SOCIAL_LINKS = {
+  github: 'https://github.com/Yafet1223',
+  linkedin: 'https://www.linkedin.com/in/yafet-getachew-5803aa382/',
+  email: 'yafetman44@gmail.com',
+};
+
 export const HERO_DATA = {
-  brand: 'YAFET',
-  masthead: 'YAFET',
+  name: 'Yafet Getachew',
+  role: 'AI & Backend Systems Engineer',
   navLinks: [
     { label: 'About', href: '#about' },
-    { label: 'Work', href: '#work' },
+    { label: 'Projects', href: '#work' },
+    { label: 'Experience', href: '#experience' },
     { label: 'Stack', href: '#stack' },
     { label: 'Contact', href: '#contact' },
   ],
-  leftStampTop: 'PORTFOLIO',
-  leftStampSub: 'EDITION 2026',
-  editionNumber: '026',
-  editionTag: 'ISSUE',
-  stackedHeadline: ['FROM', 'CONCEPT', 'TO CODE'],
-  primaryCta: 'VIEW WORK',
-  rightStampTop: 'CRAFTED IN',
-  rightStampSub: 'REACT',
-  cornerSerif: 'craft',
+  statusText: 'Building AI Agents & Backend Systems',
+  headlineLead: 'Engineering',
+  headlineItalic: 'AI-powered',
+  headlineTail: 'apps & backends.',
+  summary:
+    "Welcome! I'm Yafet Getachew, an Engineer passionate about building AI-powered applications, backend systems, and solving real-world problems through programming.",
+  primaryCta: 'Scroll down to know more about me!',
+  secondaryCta: 'Featured Projects',
+  bentoCards: [
+    {
+      id: 'python',
+      eyebrow: 'PRIMARY ENGINE',
+      title: 'Python & Frameworks',
+      detail: 'FastAPI, SQLAlchemy, FAISS, RAG pipelines & structured backend services.',
+      tone: 'tangerine',
+    },
+    {
+      id: 'agents',
+      eyebrow: 'CORE FOCUS',
+      title: 'AI Agents & Retrieval',
+      detail: 'Personalized memory, multi-step workflows & transparent RAG debugging.',
+      tone: 'mocha',
+    },
+    {
+      id: 'js',
+      eyebrow: 'ADDITIONAL TOOLING',
+      title: 'JavaScript & React',
+      detail: 'Clean interactive web interfaces paired with Python & PostgreSQL.',
+      tone: 'coffee',
+    },
+  ],
 };
 
-export const PROJECTS = [
+export const ABOUT_DATA = {
+  eyebrow: 'About Me',
+  headingLead: 'Solving real-world problems',
+  headingItalic: 'through programming.',
+  paragraphs: [
+    "Welcome! I'm Yafet Getachew, an Engineer passionate about building AI-powered applications, backend systems, and solving real-world problems through programming.",
+    "I've built several projects focused on AI agents and backend development, primarily using Python and its frameworks and libraries, with JavaScript as an additional tool when needed.",
+  ],
+  scrollPrompt: 'Scroll down to know more about me!',
+  pillars: [
+    {
+      id: 'agents',
+      label: 'AI Agents',
+      headline: 'Context-aware & multi-step workflows',
+      description:
+        'From persistent-memory assistants like Luma to multi-workflow content platforms and hybrid FAISS/BM25 retrieval inspection in RagDebug.',
+      tags: ['Python', 'RAG', 'FAISS & BM25', 'Persistent Memory'],
+    },
+    {
+      id: 'backend',
+      label: 'Backend Systems',
+      headline: 'Structured APIs & relational data',
+      description:
+        'Building reliable operational systems like Abay Insurance CRM with FastAPI, SQLAlchemy, and PostgreSQL for clean business logic.',
+      tags: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'REST APIs'],
+    },
+    {
+      id: 'product',
+      label: 'Purpose-Driven Apps',
+      headline: 'Technology built for real life',
+      description:
+        'Exploring digital wellbeing (Social Unattractive), accessible Christian tech (The Word), and JavaScript frontends when products need interactive UX.',
+      tags: ['JavaScript', 'React', 'Algorithm Design', 'Product Focus'],
+    },
+  ],
+};
+
+export const FEATURED_INTRO =
+  "Here are some of the things I've been working on! From AI-powered applications and intelligent agents to backend systems, these projects reflect what I enjoy building and exploring.";
+
+export const EXPERIENCE_INTRO =
+  'My journey so far has involved building software solutions, developing AI-powered applications, and working on backend systems that solve real-world problems.';
+
+export const EXPERIENCE = [
   {
-    id: 'roast-editorial',
-    featured: true,
     index: '01',
-    title: 'Solstice Lookbook Engine',
-    category: 'Creative Dev',
-    year: '2026',
-    tagline: 'Magazine-grade editorial storefront with layered masthead typography and rapid checkout.',
-    summary:
-      'Built an immersive digital lookbook blending poster-style layouts, layered z-index imagery, crisp rectangular controls, and zero-jank product transitions.',
-    impact: '3.4x session engagement',
-    metrics: [
-      { label: 'Avg Read Time', value: '4m 40s' },
-      { label: 'Performance', value: '99' },
-      { label: 'Conversion', value: '+38%' },
-    ],
-    stack: ['React 19', 'TypeScript', 'CSS Grid', 'Stripe'],
-    liveUrl: '#contact',
+    role: 'Full-Stack Engineer',
+    organization: 'Stack Solutions',
+    period: 'Current',
+    description:
+      'Designing and developing software solutions, including AI-powered applications, backend systems, and institutional CRM and ERP platforms. Building APIs, shaping system architecture, integrating databases, and creating solutions for real business needs.',
+    focus: ['Full-Stack Development', 'AI Engineering', 'Backend Systems', 'CRM & ERP'],
   },
   {
-    id: 'amber-analytics',
-    featured: false,
     index: '02',
-    title: 'Amber Studio Telemetry',
-    category: 'Web Apps',
-    year: '2026',
-    tagline: 'High-contrast operations cockpit designed for warm dark-room clarity and fast triage.',
-    summary:
-      'Engineered real-time stream filtering, keyboard-first command palettes, and crisp Tangerine alert indicators for high-volume production logs.',
-    impact: '110k events/min live',
-    metrics: [
-      { label: 'Query Speed', value: '14ms' },
-      { label: 'Workspaces', value: '420+' },
-      { label: 'Uptime', value: '99.99%' },
-    ],
-    stack: ['React', 'Node.js', 'WebSockets', 'PostgreSQL'],
-    liveUrl: '#contact',
+    role: 'Intern',
+    organization: 'Future Interns',
+    period: 'Internship',
+    description:
+      'Gained practical experience through software development work, strengthening programming skills, exploring software engineering practices, and applying technical knowledge to development tasks.',
+    focus: ['Software Development', 'Programming', 'Problem Solving'],
   },
   {
-    id: 'terra-system',
-    featured: false,
     index: '03',
-    title: 'Terra Token Architecture',
-    category: 'Design Systems',
-    year: '2025',
-    tagline: 'Warm-neutral multi-brand design system built with strict contrast ratios and modular blocks.',
-    summary:
-      'Standardized 38 UI primitives across marketing and product surfaces using CSS custom properties and automated accessibility checks.',
-    impact: '46% faster ship cycle',
-    metrics: [
-      { label: 'Primitives', value: '38' },
-      { label: 'WCAG AA', value: '100%' },
-      { label: 'Adoption', value: '5 Teams' },
-    ],
-    stack: ['Figma', 'React', 'CSS Tokens', 'Storybook'],
-    liveUrl: '#contact',
-  },
-  {
-    id: 'dune-canvas',
-    featured: false,
-    index: '04',
-    title: 'Dune Audio Archive',
-    category: 'Creative Dev',
-    year: '2025',
-    tagline: 'Interactive discography & tour archive inspired by bold print posters and vinyl sleeves.',
-    summary:
-      'Crafted custom audio scrubbing, responsive poster grids, and instant route transitions for an independent creative collective.',
-    impact: '24k monthly listeners',
-    metrics: [
-      { label: 'Tracks Indexed', value: '180+' },
-      { label: 'Bounce Drop', value: '-29%' },
-      { label: 'CLS', value: '0.00' },
-    ],
-    stack: ['Vite', 'React', 'Web Audio API', 'Motion'],
-    liveUrl: '#contact',
+    role: 'Institutional CRM & ERP Development',
+    organization: 'Selected Work',
+    period: 'Ongoing',
+    description:
+      'Designing and building CRM and ERP systems around institutional needs to organize business processes, manage information, and improve operational efficiency.',
+    focus: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'API Development', 'Database Design'],
   },
 ];
 
-export const ABOUT_DATA = {
-  eyebrow: '02 // ABOUT & DIRECTION',
-  headingLead: 'Built like an editorial poster,',
-  headingItalic: 'engineered to ship.',
-  paragraphs: [
-    'This second demo completely swaps in your Mocha Sand (#C48B67), Coffee Brown (#593822), and Tangerine Orange (#FE4D03) palette with a bold magazine-poster layout.',
-    'Once you share your real descriptions—your name, role, bio, project stories, and links—we can plug every detail right into this architecture.',
-  ],
-  stats: [
-    { value: '04+', label: 'Years Crafting Products' },
-    { value: '25+', label: 'Shipped Web Experiences' },
-    { value: '0.1s', label: 'Interaction Target' },
-  ],
-  timeline: [
-    {
-      period: '2025 — PRESENT',
-      role: 'Full-Stack Developer & Creative Director',
-      org: 'Independent Studio Demo',
-      detail: 'Designing high-personality brand sites, React apps, and scalable backend services.',
-    },
-    {
-      period: '2024 — 2025',
-      role: 'Frontend UI Engineer',
-      org: 'Product Lab Demo',
-      detail: 'Owned design tokens, responsive poster layouts, and core dashboard performance.',
-    },
-    {
-      period: '2023 — 2024',
-      role: 'Creative Technologist',
-      org: 'Digital Collective Demo',
-      detail: 'Built interactive campaign launches, media players, and custom micro-interactions.',
-    },
-  ],
-};
-
-export const CAPABILITIES = [
+export const PROJECTS = [
   {
-    id: 'frontend',
+    id: 'luma',
+    span: 'wide',
     index: '01',
-    title: 'Frontend & Interactive UI',
-    subtitle: 'Editorial typography, tactile transitions, and rock-solid React code.',
-    skills: ['React 19', 'TypeScript', 'Next.js', 'Vite', 'CSS Grid / Motion', 'Accessibility'],
+    title: 'Luma',
+    subtitle: 'AI Personal Assistant',
+    category: 'AI & Agents',
+    diagramNodes: ['User Context', 'RAG + Memory', 'Personalized LLM'],
+    tagline:
+      'An AI-powered personal assistant designed to understand users, manage information, and provide personalized responses.',
+    summary:
+      'An AI-powered personal assistant designed to understand users, manage information, and provide personalized responses. It combines LLMs, RAG, and persistent memory to maintain context and make interactions more useful.',
+    stack: ['Python', 'FastAPI', 'RAG', 'PostgreSQL'],
+    githubUrl: 'https://github.com/Yafet1223/Luma',
   },
   {
-    id: 'direction',
+    id: 'content-agent',
+    span: 'narrow',
     index: '02',
-    title: 'Art Direction & Systems',
-    subtitle: 'Poster-inspired visual hierarchy with scalable token architecture.',
-    skills: ['Figma', 'Design Tokens', 'Brand Identity', 'Editorial Layout', 'Prototyping', 'UI Craft'],
+    title: 'Content-Agent',
+    subtitle: 'AI Content Creation Platform',
+    category: 'AI & Agents',
+    diagramNodes: ['Plan & Research', 'AI Agents', 'Evaluate & Refine'],
+    tagline:
+      'An AI-powered content creation platform designed to streamline the content development process.',
+    summary:
+      'An AI-powered content creation platform designed to streamline the content development process. It uses multiple AI-driven workflows for planning, research, content generation, evaluation, and refinement.',
+    stack: ['Python', 'AI Agents', 'FastAPI', 'React'],
+    githubUrl: 'https://github.com/Yafet1223/Content-Agent',
   },
   {
-    id: 'fullstack',
+    id: 'ragdebug',
+    span: 'narrow',
     index: '03',
-    title: 'Backend & Production',
-    subtitle: 'Reliable APIs, clean data models, and fast cloud deployments.',
-    skills: ['Node.js', 'REST APIs', 'PostgreSQL', 'Authentication', 'CI/CD', 'Performance'],
+    title: 'RagDebug',
+    subtitle: 'RAG Debugging Tool',
+    category: 'AI & Agents',
+    diagramNodes: ['FAISS Vectors', 'BM25 Keywords', 'Pipeline Trace'],
+    tagline:
+      'A tool designed to make RAG systems easier to understand, debug, and improve.',
+    summary:
+      'A tool designed to make RAG systems easier to understand, debug, and improve. It combines vector search and keyword-based retrieval to inspect retrieval results and analyze information flow through RAG pipelines.',
+    stack: ['Python', 'FAISS', 'BM25', 'PostgreSQL'],
+    githubUrl: 'https://github.com/Yafet1223/RagDebug',
   },
+  {
+    id: 'social-unattractive',
+    span: 'wide',
+    index: '04',
+    title: 'Social Unattractive',
+    subtitle: 'Social Media Detox App',
+    category: 'Apps & Product',
+    diagramNodes: ['Feed Signal', 'Algo Detox', 'Intentional Time'],
+    tagline:
+      'A social media detox application designed to help people take control of their social media habits.',
+    summary:
+      'A social media detox application designed to help people take control of their social media habits. It aims to reduce excessive scrolling and addictive usage patterns by manipulating social media algorithms to make content less engaging and encourage more intentional screen time.',
+    stack: ['Digital Wellbeing', 'Social Media', 'Algorithm Design'],
+    githubUrl: 'https://github.com/Yafet1223/Social-Unattractive',
+  },
+  {
+    id: 'the-word',
+    span: 'wide',
+    index: '05',
+    title: 'The Word',
+    subtitle: 'Christian Application',
+    category: 'Apps & Product',
+    diagramNodes: ['Scripture', 'Practical UX', 'Accessible Study'],
+    tagline:
+      'Making biblical content and Christian resources more accessible through thoughtful software.',
+    summary:
+      'A project inspired by the idea of making biblical content and Christian resources more accessible through technology. It aims to bring faith and technology together in a practical application.',
+    stack: ['Software Development', 'Christian Tech'],
+    githubUrl: 'https://github.com/Yafet1223/The-word',
+  },
+  {
+    id: 'insurance-crm',
+    span: 'narrow',
+    index: '06',
+    title: 'Insurance CRM (Abay)',
+    subtitle: 'Insurance Management System',
+    category: 'Backend & Data',
+    diagramNodes: ['FastAPI', 'SQLAlchemy ORM', 'PostgreSQL'],
+    tagline:
+      'A backend-focused CRM system designed to help insurance companies manage policies, payments, and claims.',
+    summary:
+      'A backend-focused CRM system designed to help insurance companies manage customers, insurance products, policies, payments, and claims. It organizes essential insurance operations through structured APIs and a relational database.',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL'],
+    githubUrl: 'https://github.com/Yafet1223/Abay',
+  },
+];
+
+export const STACK_TIERS = [
+  {
+    id: 'python-ai',
+    tone: 'coffee',
+    badge: 'PRIMARY TOOLKIT',
+    title: 'Python & AI Systems',
+    subtitle: 'Where most of my engineering lives — AI agents, RAG pipelines, and intelligent apps.',
+    items: ['Python', 'FastAPI', 'AI Agents', 'RAG', 'FAISS', 'BM25'],
+  },
+  {
+    id: 'backend-infra',
+    tone: 'dark',
+    badge: 'BACKEND & DATA',
+    title: 'APIs & Relational Systems',
+    subtitle: 'Structured APIs, persistent memory, and database architecture built for reliability.',
+    items: ['SQLAlchemy', 'PostgreSQL', 'REST APIs', 'Persistent Memory', 'System Architecture'],
+  },
+  {
+    id: 'js-web',
+    tone: 'mocha',
+    badge: 'ADDITIONAL & PRODUCT',
+    title: 'JavaScript & Product Craft',
+    subtitle: 'Bringing interactive interfaces, digital wellbeing concepts, and practical tools to life.',
+    items: ['JavaScript', 'React', 'Algorithm Design', 'Digital Wellbeing', 'Christian Tech'],
+  },
+];
+
+export const MARQUEE_ITEMS = [
+  'Python',
+  'FastAPI',
+  'AI Agents',
+  'RAG Pipelines',
+  'FAISS & BM25',
+  'SQLAlchemy',
+  'PostgreSQL',
+  'JavaScript',
+  'React',
 ];

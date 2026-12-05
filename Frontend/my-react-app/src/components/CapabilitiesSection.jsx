@@ -1,49 +1,59 @@
-import { CAPABILITIES } from '../data/portfolioData';
-import { LayersIcon } from './Icons';
+import { MARQUEE_ITEMS, STACK_TIERS } from '../data/portfolioData';
 import { ScrollReveal, TextReveal } from './Reveal';
 
 export default function CapabilitiesSection() {
   return (
-    <section id="stack" className="section-block">
+    <section id="stack" className="section-modern">
       <div className="container-shell">
-        <div className="section-header-row">
+        <div className="modern-section-header">
           <div>
             <ScrollReveal variant="fade-up" delay={0}>
-              <div className="section-eyebrow">
-                <span className="section-eyebrow-tag">03 // TOOLKIT</span>
-                <span>CAPABILITIES</span>
-              </div>
+              <span className="modern-eyebrow">TECH STACK</span>
             </ScrollReveal>
-            <h2 className="section-title">
-              <TextReveal text="How I" mode="words" delay={60} />{' '}
-              <span className="section-title-serif">
-                <TextReveal text="build" mode="words" delay={140} />
+            <h2 className="modern-section-title">
+              <TextReveal text="Tools &" mode="words" delay={60} />{' '}
+              <span className="modern-title-serif warm-sand">
+                <TextReveal text="architecture" mode="words" delay={140} />
               </span>
             </h2>
           </div>
         </div>
 
-        <div className="capabilities-grid">
-          {CAPABILITIES.map((cap, index) => (
-            <ScrollReveal key={cap.id} variant="fade-up" delay={index * 120}>
-              <div className="capability-card" style={{ height: '100%' }}>
-                <div className="capability-index">
-                  <span>{cap.index} // CORE</span>
-                  <LayersIcon size={16} />
-                </div>
-                <h3 className="capability-title">{cap.title}</h3>
-                <p className="capability-subtitle">{cap.subtitle}</p>
-                <div className="capability-skills">
-                  {cap.skills.map((skill) => (
-                    <span key={skill} className="skill-chip">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+        <div className="stack-bento-grid">
+          {STACK_TIERS.map((tier, index) => (
+            <ScrollReveal
+              key={tier.id}
+              variant="fade-up"
+              delay={index * 100}
+              className={`bento-tile stack-tier-card tone-${tier.tone}`}
+            >
+              <span className="mini-card-eyebrow">{tier.badge}</span>
+              <h3 className="stack-tier-title">{tier.title}</h3>
+              <p className="stack-tier-sub">{tier.subtitle}</p>
+              <div className="explorer-tags">
+                {tier.items.map((item) => (
+                  <span key={item} className="stack-tier-chip">
+                    {item}
+                  </span>
+                ))}
               </div>
             </ScrollReveal>
           ))}
         </div>
+
+        {/* Modern Marquee Ribbon */}
+        <ScrollReveal variant="fade-up" delay={180}>
+          <div className="stack-marquee-wrap" aria-hidden="true">
+            <div className="stack-marquee-track">
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+                <span key={`${item}-${idx}`} className="marquee-item">
+                  <span className="marquee-dot" />
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );
